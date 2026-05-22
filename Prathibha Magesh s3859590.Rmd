@@ -1,0 +1,243 @@
+---
+title: "Assignment 2"
+author: "Prathibha Magesh(s3859590)"
+subtitle: Deconstruct, Reconstruct Web Report
+output:
+  html_document: default
+  word_document: default
+  pdf_document: default
+urlcolor: blue
+---
+
+```{r setup, include=FALSE}
+# Do not change these settings!
+knitr::opts_chunk$set(warning = FALSE, message = FALSE)
+```
+
+### Assessment declaration checklist
+
+Please carefully read the statements below and check each box if you agree with the declaration. If you do not check all boxes, your assignment will not be marked. If you make a false declaration on any of these points, you may be investigated for academic misconduct. Students found to have breached academic integrity may receive official warnings and/or serious academic penalties. Please read more about academic integrity [here](https://www.rmit.edu.au/students/student-essentials/assessment-and-exams/academic-integrity). If you are unsure about any of these points or feel your assessment might breach academic integrity, please contact your course coordinator for support. It is important that you DO NOT submit any assessment until you can complete the declaration truthfully. 
+
+**By checking the boxes below, I declare the following:**
+
+- <input type="checkbox" id="dec1" name="dec1" value="Agree"> I have not impersonated, or allowed myself to be impersonated by, any person for the purposes of this assessment 
+
+- <input type="checkbox" id="dec2" name="dec2" value="Agree"> This assessment is my original work and no part of it has been copied from any other source except where due acknowledgement is made. Due acknowledgement means the following:
+  * The source is correctly referenced in a reference list
+  * The work has been paraphrased or directly quoted
+  * A citation to the original work’s reference has been included where the copied work appears in the assessment. 
+
+
+- <input type="checkbox" id="dec3" name="dec3" value="Agree"> No part of this assessment has been written for me by any other person except where such collaboration has been authorised by the lecturer/teacher concerned.
+
+- <input type="checkbox" id="dec4" name="dec4" value="Agree"> I have not used generative “AI” tools for the purposes of this assessment. 
+
+- <input type="checkbox" id="dec5" name="dec5" value="Agree"> Where this work is being submitted for individual assessment, I declare that it is my original work and that no part has been contributed by, produced by or in conjunction with another student.
+
+- <input type="checkbox" id="dec6" name="dec6" value="Agree"> I give permission for my assessment response to be reproduced, communicated, compared and archived for the purposes of detecting plagiarism.
+
+- <input type="checkbox" id="dec7" name="dec7" value="Agree"> I give permission for a copy of my assessment to be retained by the university for review and comparison, including review by external examiners.
+
+**I understand that:**
+
+- <input type="checkbox" id="dec7" name="dec8" value="Agree"> Plagiarism is the presentation of the work, idea or creation of another person or machine as though it is your own. It is a form of cheating and is a very serious academic offence that may lead to exclusion from the University. Plagiarised material can be drawn from, and presented in, written, graphic and visual form, including electronic data and oral presentations. Plagiarism occurs when the origin of the material used is not appropriately cited.
+
+- <input type="checkbox" id="dec8" name="dec9" value="Agree"> Plagiarism includes the act of assisting or allowing another person to plagiarise or to copy my work.
+
+**I agree and acknowledge that:**
+
+- <input type="checkbox" id="dec9" name="dec10" value="Agree"> I have read and understood the Declaration and Statement of Authorship above.
+
+- <input type="checkbox" id="dec10" name="dec11" value="Agree"> If I do not agree to the Declaration and Statement of Authorship in this context and all boxes are not checked, the assessment outcome is not valid for assessment purposes and will not be included in my final result for this course.
+
+## Deconstruct
+
+### Original
+
+The original data visualisation selected for the assignment was as follows:
+
+<br>
+<center>
+<img src="Co2 emissions.png" width="80%">
+</center>
+<center>*Source: OurWorldinData.Org *</center>
+<br>
+
+
+### Objective and Audience
+
+**Objective**
+
+The primary objective of the original visualisation is to highlight the dual challenge the world faces in achieving a sustainable energy future: reducing greenhouse gas emissions while ensuring that all countries, particularly low-income ones, have access to sufficient and affordable energy. By plotting CO₂ emissions per capita against GDP per capita, the chart illustrates how economic development is often accompanied by higher carbon footprints, with high-income countries contributing disproportionately to global emissions. At the same time, the chart reveals that low-income countries suffer from energy poverty, emitting very little CO₂ but also lacking adequate energy for development. 
+
+The visualisation draws attention to the green rectangle in the lower-right corner, a conceptual goal where countries achieve both high living standards and net-zero emissions, reinforcing the message that large-scale innovation in clean energy is essential. Overall, the chart seeks to inform and motivate action toward global energy equity and climate sustainability.
+
+
+**Audience**
+
+The visualisation is intended for policy makers, environmental analysts, and researchers who assess global climate trends and develop sustainability strategies. It also serves educators, students, journalists, and climate advocates who communicate and interpret carbon emission disparities to wider audiences. These groups are expected to have moderate data literacy and an active interest in the intersection of wealth, energy use, and environmental responsibility.
+
+### Improvements
+
+The original data visualisation chosen could be improved in the three following ways:
+
+* Improvement 1: Adding CO₂ Emission Labels for Clarity
+
+The original visualisation lacked numeric labels for CO₂ emissions per capita, relying solely on bubble size and y-axis position to convey this information. This made it difficult to interpret exact values or compare countries accurately, especially in areas where bubbles overlapped or were similarly sized.
+
+To improve clarity, the revised chart includes explicit CO₂ emission values (in metric tonnes) beside each country's bubble. This was implemented using geom_text_repel() to avoid overlap, ensuring legibility without clutter. These annotations make key emission data immediately visible and reduce the need for viewers to estimate values.
+
+This enhancement improves data accessibility, accuracy, and user understanding, especially for audiences with varying levels of data literacy. It also aligns with best practices in visualisation by making critical quantitative information directly available on the graph.
+
+* Improvement 2: Optimised Layout, Sizing, and Readability
+
+The original visualisation was visually compressed, with small fonts, limited spacing, and overlapping country labels. This made it difficult to interpret key information, especially on smaller screens or printed formats. The dense arrangement of data points limited readability and reduced the chart’s effectiveness as a communication tool.
+
+In the revised version, the layout was expanded using a larger figure size and formatted with improved typography and spacing. Country names, axis titles, and data annotations were adjusted for clarity using larger font sizes and a professional serif font. Horizontal grid lines were introduced to help guide the eye, while vertical grid lines were minimized to reduce distraction.
+
+These enhancements significantly improve the chart’s visual hierarchy and interpretability, ensuring that the viewer can quickly follow patterns across income groups and emission levels. It supports the dual goals of being informative, meeting the needs of both technical and general audiences.
+
+*  Improvement 3: Colour and Legend Redesign for Clarity and Accessibility
+
+The original chart used a generic or muted colour palette that lacked clear associations with country income groups. Additionally, the legend was not prominently placed or intuitively structured, which reduced the effectiveness of visual categorisation. This made it difficult for viewers to understand groupings at a glance, particularly for audiences with limited data visualisation experience or colour vision deficiencies.
+
+In the updated version, a custom manual colour scale was applied to clearly distinguish income groups using high-contrast, colourblind-friendly shades (e.g., dark blue for High Income, green for Upper-Middle, orange for Lower-Middle, red for Low Income). The legend was restructured vertically with bold titles and sufficient spacing, improving its readability and interpretive function.
+
+These changes enhance both aesthetic appeal and accessibility. Viewers can now instantly associate countries with their income classifications and interpret the plot more efficiently. This redesign also aligns with best practices in inclusive design and supports effective storytelling through colour.
+
+### Reconstruction
+
+The following plot improves the original data visualisation in the three ways previously explained.
+
+```{r final_chart, fig.width=18, fig.height=10, message=FALSE, warning=FALSE, fig.align="center", echo = FALSE}
+library(tidyverse)
+library(ggrepel)
+
+# Load your dataset
+data <- read_csv("C:/Users/prath/Downloads/DVC A2/merged_energy_stats.csv")
+
+# Assign income group based on GDP per capita
+data <- data %>%
+  mutate(`Income Group` = case_when(
+    gdp_per_capita <= 1045 ~ "Low Income",
+    gdp_per_capita <= 4255 ~ "Lower-Middle Income",
+    gdp_per_capita <= 13205 ~ "Upper-Middle Income",
+    TRUE ~ "High Income"
+  ))
+
+# Select top 30 countries by CO₂ emissions per capita
+top30 <- data %>%
+  slice_max(consumption_co2_per_capita, n = 30) %>%
+  arrange(consumption_co2_per_capita)
+
+# Improved color palette
+income_colors <- c(
+  "High Income" = "#1f78b4",            # Modern blue
+  "Upper-Middle Income" = "#33a02c",    # Fresh green
+  "Lower-Middle Income" = "#ff7f00",    # Vibrant orange
+  "Low Income" = "#e31a1c"              # Red for contrast
+)
+
+# Final plot
+ggplot(top30, aes(x = gdp_per_capita, y = reorder(country, consumption_co2_per_capita))) +
+  geom_point(
+    aes(size = population, fill = `Income Group`),
+    shape = 21,
+    color = "gray30",
+    alpha = 0.9
+  ) +
+  geom_text_repel(
+    aes(label = round(consumption_co2_per_capita, 1)),
+    size = 4.2,
+    color = "black",
+    nudge_x = 15000,
+    min.segment.length = 0,
+    segment.color = "gray70",
+    segment.size = 0.3,
+    hjust = 0,
+    max.overlaps = Inf
+  ) +
+  scale_x_continuous(
+    labels = scales::dollar_format(prefix = "$"),
+    breaks = c(0, 25000, 50000, 75000, 100000, 125000),
+    expand = expansion(mult = c(0.05, 0.15)),
+    limits = c(0, 130000)
+  ) +
+  scale_size_continuous(
+    name = "Population (scale)",
+    breaks = c(1e7, 5e7, 1e8),
+    labels = c("10M", "50M", "100M"),
+    range = c(4, 20)
+  ) +
+  scale_fill_manual(
+    name = "Income Group",
+    values = income_colors
+  ) +
+  labs(
+    title = "Top 30 CO₂ Emitting Countries per Capita (2017)",
+    subtitle = "CO₂ per capita (in tonnes) shown next to each country\nX-axis: GDP per capita (PPP-adjusted USD) | Bubble size = Population",
+    x = "GDP per Capita (PPP-adjusted USD)",
+    y = "Country",
+    caption = "Sources: World Bank (GDP PPP), Our World in Data (CO₂ Emissions & Population, 2017)"
+  ) +
+  guides(
+    fill = guide_legend(order = 1, override.aes = list(size = 5)),
+    size = guide_legend(order = 2)
+  ) +
+  theme_minimal(base_family = "Roboto", base_size = 16) +
+  theme(
+    plot.title = element_text(face = "bold", size = 24),
+    plot.subtitle = element_text(size = 13, face = "italic", margin = margin(b = 15)),
+    axis.title = element_text(size = 16, face = "bold"),
+    axis.text = element_text(size = 13),
+    legend.title = element_text(size = 14, face = "bold"),
+    legend.text = element_text(size = 12),
+    legend.position = "right",
+    legend.box = "vertical",
+    legend.spacing.y = unit(0.3, "cm"),
+    panel.grid.major.y = element_line(color = "gray90", linewidth = 0.3),
+    panel.grid.major.x = element_line(color = "gray85", linewidth = 0.25),
+    panel.grid.minor = element_blank()
+  )
+
+```
+
+
+To reconstruct the original visualisation on CO₂ emissions per capita vs GDP per capita, data was independently sourced from two reputable sources: the World Bank (for GDP per capita, PPP-adjusted values) and Our World in Data (for CO₂ emissions per capita and population figures for 2017). These sources ensured reliability and global coverage consistent with the original chart’s scope.
+
+The raw datasets were cleaned and merged using Python. Key preprocessing steps included:
+
+* Filtering for data from the year 2017 to align with the static snapshot visualisation.
+
+* Renaming variables for clarity (gdp_per_capita, consumption_co2_per_capita, population).
+
+* Removing rows with missing values.
+
+* Merging on the country column to form a single dataframe with 109 complete entries.
+
+In the R environment, we used ggplot2, ggrepel, and scales to create a clear, professional, and informative scatter plot. The reconstructed chart addressed the original version’s limitations by:
+
+* Clarity was improved by sorting and labelling countries, encoding population through bubble size, and annotating emissions values for select nations.
+
+* Accessibility was increased with a consistent, high-contrast colour scale and legible typography; and insight was enhanced by jointly visualising GDP per capita, CO₂ emissions, and population through a multivariate approach, supported by well-defined legends and contextual annotations. 
+
+The final graph focused on the top 30 countries by CO₂ emissions per capita, allowing for a focused, uncluttered comparison. Income groups were also added based on World Bank thresholds, aiding interpretation in the context of global economic disparities.
+
+## References
+
+* [1] Our World in Data. (2025). The world’s energy problem. Retrieved May 6, 2025, from *https://ourworldindata.org/worlds-energy-problem*
+
+* [2] World Bank. (2025). GDP per capita, PPP (current international $) [Data file]. Retrieved May 6, 2025, from *https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD*
+
+* [3] Ritchie, H., & Roser, M. (2025). CO₂ and Greenhouse Gas Emissions. Our World in Data. Retrieved May 6, 2025, from *https://github.com/owid/co2-data*
+
+* [4] Baglin, J. (2025). MATH2270/2510 Class Slides – Week 4: Visual Perception and Colour [Lecture slides]. RMIT University. *https://rmiteduau-my.sharepoint.com/:p:/r/personal/james_baglin_rmit_edu_au/_layouts/15/Doc.aspx?sourcedoc=%7B3C1B72E4-6C08-40BA-818B-61299288B0F9%7D&file=MATH2270_2510_Class_Slides_Week_04.pptx&action=edit&mobileredirect=true*
+
+* [5] Baglin, J. (2025). MATH2270/2510 Class Slides – Week 5: Design and Critique of Visualisations [Lecture slides]. RMIT University. *https://rmiteduau-my.sharepoint.com/:p:/r/personal/james_baglin_rmit_edu_au/_layouts/15/Doc.aspx?sourcedoc=%7B513B79C3-FDB1-41F6-AF94-0A08CAE1F042%7D&file=MATH2270_2510_Class_Slides_Week_05.pptx&action=edit&mobileredirect=true*
+
+* [6] Baglin, J. (2025). MATH2270/2510 Class Slides – Week 6: Grammar of Graphics and ggplot2 [Lecture slides]. RMIT University. *https://rmiteduau-my.sharepoint.com/:p:/r/personal/james_baglin_rmit_edu_au/_layouts/15/Doc.aspx?sourcedoc=%7B695C3EBA-BA2A-496E-9840-CCC87D8845D1%7D&file=MATH2270_2510_Class_Slides_Week_06.pptx&action=edit&mobileredirect=true*
+
+* [7] Baglin, J. (2025). MATH2270/2510 Class Slides – Week 7: Multivariate Visualisation Strategies [Lecture slides]. RMIT University. *https://rmiteduau-my.sharepoint.com/:p:/r/personal/james_baglin_rmit_edu_au/_layouts/15/Doc.aspx?sourcedoc=%7B3AA8DA64-21CD-4223-80B1-E55515903416%7D&file=MATH2270_2510_Class_Slides_Week_07.pptx&action=edit&mobileredirect=true*
+
+* [8] Baglin, J. (2025). MATH2270/2510 Class Slides – Week 8: Creating Professional Visualisations [Lecture slides]. RMIT University. *https://rmiteduau-my.sharepoint.com/:p:/r/personal/james_baglin_rmit_edu_au/_layouts/15/Doc.aspx?sourcedoc=%7B2C599679-087D-44F2-A6A7-AB7C67ADD36E%7D&file=MATH2270_2510_Class_Slides_Week_08.pptx&action=edit&mobileredirect=true*
+ 
